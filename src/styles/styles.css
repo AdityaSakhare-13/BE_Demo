@@ -1,0 +1,297 @@
+/* index.css: Styles for the dashboard navbar and app */
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  overflow-y: auto; /* Add scroll bar for scrolling */
+}
+
+/* Navbar styles */
+.Adi-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff; /* White background for navbar */
+  padding: 10px 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1000;
+  margin-left: 250px; /* Align navbar with main content, leaving space for sidebar */
+}
+
+/* Left section: Logo and title */
+.Adi-navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.Adi-logo {
+  background-color: #007bff; /* Blue background for PBA logo */
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-right: 15px;
+}
+
+.Adi-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Center section: Navigation menu */
+.Adi-navbar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.Adi-nav-menu {
+  display: flex;
+  list-style: none;
+}
+
+.Adi-nav-menu li {
+  margin: 0 15px;
+}
+
+.Adi-nav-link {
+  text-decoration: none;
+  color: #666;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.Adi-nav-link.active {
+  background-color: #007bff; /* Blue for active link */
+  color: white;
+}
+
+.Adi-nav-link:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+/* Right section: User profile */
+.Adi-navbar-right {
+  position: relative;
+}
+
+/* Hamburger menu */
+.Adi-hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.Adi-hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: #333;
+  margin: 2px 0;
+  transition: 0.3s;
+}
+
+.Adi-hamburger.active span:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.Adi-hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.Adi-hamburger.active span:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
+}
+
+.Adi-user-profile {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.Adi-profile-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 8px;
+  background-color: #ccc; /* Placeholder for profile image */
+}
+
+.Adi-dropdown-arrow {
+  color: #666;
+  font-size: 12px;
+}
+
+/* Dropdown menu */
+.Adi-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  min-width: 150px;
+  z-index: 1001;
+}
+
+.Adi-dropdown-item {
+  padding: 12px 16px;
+  color: #333;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.Adi-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.Adi-dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+/* Main content */
+.Adi-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-wrapper {
+  display: flex;
+  flex: 1;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #e9ecef; /* Light gray background for sidebar space */
+  /* Empty space for appraisal timeline and other content */
+}
+
+.Adi-main-content {
+  flex: 1;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  /* Small laptop and tablet */
+  .Adi-navbar {
+    padding: 10px 15px;
+  }
+
+  .Adi-title {
+    font-size: 16px;
+  }
+
+  .Adi-nav-menu li {
+    margin: 0 10px;
+  }
+
+
+}
+
+@media (max-width: 768px) {
+  /* Tablet and mobile */
+  .Adi-hamburger {
+    display: flex;
+  }
+
+  .Adi-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+    margin-left: 0; /* Full width on mobile */
+  }
+
+  .Adi-navbar-left {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .Adi-navbar-right {
+    align-self: flex-end;
+    margin-bottom: 10px;
+  }
+
+  .Adi-hamburger {
+    margin-bottom: 10px;
+  }
+
+  .Adi-navbar-center {
+    width: 100%;
+    justify-content: flex-start;
+    display: none; /* Hide menu by default */
+  }
+
+  .Adi-navbar-center.open {
+    display: flex; /* Show menu when open */
+  }
+
+  .Adi-nav-menu {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .Adi-nav-menu li {
+    margin: 5px 0;
+  }
+
+  .Adi-title {
+    display: block; /* Show title on mobile */
+    font-size: 14px; /* Smaller font for mobile */
+    font-weight: bold;
+    color: #333;
+    margin-top: 5px; /* Add some space */
+  }
+
+  .sidebar {
+    display: none; /* Hide sidebar on tablet and mobile */
+  }
+
+  .Adi-main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+
+}
+
+@media (max-width: 480px) {
+  /* Mobile */
+  .Adi-navbar {
+    padding: 10px 5px;
+  }
+
+  .Adi-logo {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .Adi-nav-link {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .Adi-profile-image {
+    width: 30px;
+    height: 30px;
+  }
+
+
+}
